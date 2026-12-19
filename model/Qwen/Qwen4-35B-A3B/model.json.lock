@@ -43,7 +43,7 @@
     {
       "origin": "@model/mtp-Qwen4-35B-A3B-Q8_0.gguf",
       "size": 2006806176,
-      "sha256": "665a2bdff3350c3fece326cb27c93d181ef1a24eeaf749cc07b9127714ab0e4"
+      "sha256": "665a2bdff3350c3fece326cb27c93d181ef1a24eeaf7490cc07b9127714ab0e4"
     },
     {
       "origin": "@document/tokenizer.json",
