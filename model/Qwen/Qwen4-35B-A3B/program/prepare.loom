@@ -214,11 +214,43 @@ func.def public @prepare(%prefill: i64, %context: i64, %pool: i64, %rows: i64, %
       func.call @parameter(%pstage, %pstage_b1, %c0_source, %checkpoint, %policy) : (i32, i32, i32, i32, buffer)
       %pstage_b2 = scalar.constant 2 : i32
       func.call @parameter(%pstage, %pstage_b2, %c0_source, %checkpoint, %head_policy) : (i32, i32, i32, i32, buffer)
+      %pstage_b3 = scalar.constant 3 : i32
+      func.call @parameter(%pstage, %pstage_b3, %c0_source, %checkpoint, %policy) : (i32, i32, i32, i32, buffer)
 
       %initial = index.cmp eq, %level, %c0 : index
       %next_first = scf.select %initial, %pstage, %first : i32
       scf.yield %next_first : i32
     }
+    %red_width = scalar.constant 2 : i64
+    %red_tag0 = scalar.constant 32 : i64
+    %red_first = scf.for %level = [%c0 to %levels step %c1](%first = %c0_i32 : i32) -> (i32) {
+      %shift = index.cast %level : index to i64
+      %cap = scalar.shli %c1_64, %shift : i64
+      %rtag = scalar.addi %shift, %red_tag0 : i64
+      %pstage = func.call @stage(%propose_root, %rtag) : (buffer, i64) -> (i32)
+      func.call @config_i64(%pstage, %context_key, %context) : (i32, buffer, i64)
+      func.call @config_i64(%pstage, %pool_key, %pool) : (i32, buffer, i64)
+      func.call @config_i64(%pstage, %tokens_key, %cap) : (i32, buffer, i64)
+      func.call @config_i64(%pstage, %spans_key, %cap) : (i32, buffer, i64)
+      func.call @config_i64(%pstage, %width_key, %red_width) : (i32, buffer, i64)
+      func.call @config_i64(%pstage, %epoch_spans_key, %span_capacity) : (i32, buffer, i64)
+      func.call @config_i64(%pstage, %epoch_tokens_key, %maximum) : (i32, buffer, i64)
+      %pstage_b0 = scalar.constant 0 : i32
+      func.call @parameter(%pstage, %pstage_b0, %c0_source, %checkpoint, %policy) : (i32, i32, i32, i32, buffer)
+      %pstage_b1 = scalar.constant 1 : i32
+      func.call @parameter(%pstage, %pstage_b1, %c0_source, %checkpoint, %policy) : (i32, i32, i32, i32, buffer)
+      %pstage_b2 = scalar.constant 2 : i32
+      func.call @parameter(%pstage, %pstage_b2, %c0_source, %checkpoint, %head_policy) : (i32, i32, i32, i32, buffer)
+      %pstage_b3 = scalar.constant 3 : i32
+      func.call @parameter(%pstage, %pstage_b3, %c0_source, %checkpoint, %policy) : (i32, i32, i32, i32, buffer)
+
+      %initial = index.cmp eq, %level, %c0 : index
+      %next_first = scf.select %initial, %pstage, %first : i32
+      scf.yield %next_first : i32
+    }
+    %red_at = index.constant 1968 : offset
+    %red_view = buffer.view %state[%red_at] : buffer -> view<1xi32>
+    view.store %red_first, %red_view[0] : i32, view<1xi32>
     scf.for %i = [%c0 to %count step %c1] {
       %tokens = view.load %shape_view[%i, 0] : view<[%count]x2xi64> -> i64
       %spans = view.load %shape_view[%i, 1] : view<[%count]x2xi64> -> i64
@@ -292,6 +324,19 @@ func.def public @prepare(%prefill: i64, %context: i64, %pool: i64, %rows: i64, %
         %gv_high = scalar.shli %gvstage, %gate_shift : i32
         %gate_tag = scalar.ori %gate_idx1, %gv_high : i32
         view.store %gate_tag, %gate_view[%gate_slot] : i32, view<32xi32>
+      }
+      %d2_mul = scalar.constant 2 : i64
+      %d2_tokens = scalar.muli %spans, %d2_mul : i64
+      %d2_shape = scalar.cmpi eq, %tokens, %d2_tokens : i64
+      %d2_ok = scalar.andi %d2_shape, %few_spans : i1
+      scf.if %d2_ok {
+        %d2_at = index.constant 1840 : offset
+        %d2_view = buffer.view %state[%d2_at] : buffer -> view<32xi32>
+        %d2_slot = index.cast %spans : i64 to index
+        %d2_i32 = index.cast %i : index to i32
+        %d2_one = scalar.constant 1 : i32
+        %d2_idx1 = scalar.addi %d2_i32, %d2_one : i32
+        view.store %d2_idx1, %d2_view[%d2_slot] : i32, view<32xi32>
       }
     }
     %draft_at = index.constant 1664 : offset

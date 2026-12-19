@@ -12,6 +12,16 @@
         "revision": "900d704785a9c33062361bf7d773655f99d30fe6"
       }
     },
+    "model": {
+      "requested": {
+        "kind": "hf",
+        "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+        "revision": "06c1bf24df22f0045948928730f4ac8169a81f30"
+      },
+      "resolved": {
+        "revision": "06c1bf24df22f0045948928730f4ac8169a81f30"
+      }
+    },
     "document": {
       "requested": {
         "kind": "url",
@@ -31,9 +41,9 @@
       "sha256": "1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab"
     },
     {
-      "origin": "@checkpoint/mtp-Qwen4-35B-A3B-Q4_K_M.gguf",
-      "size": 1288913120,
-      "sha256": "f77f351497d0f9143b8164a20170468715b77265370f75b5bc06e08c78e54330"
+      "origin": "@model/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+      "size": 2006806176,
+      "sha256": "665a2bdff3350c3fece326cb27c93d181ef1a24eeaf749cc07b9127714ab0e4"
     },
     {
       "origin": "@document/tokenizer.json",

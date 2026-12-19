@@ -4,7 +4,7 @@
   "model": {
     "id": "Qwen/Qwen4-35B-A3B",
     "name": "Qwen4-35B-A3B (Q4_K_M + MTP + Vision, AMD Loom)",
-    "description": "Quantized 40-layer Qwen4-35B-A3B MoE + 20.5B N-gram PLE + 4-stream HC + Vision + MTP depth-3 package for Strix Halo (gfx1151), Radeon AI PRO R9700 (gfx1201, 32 GB), and AMD gfx1152, built on ggml-org/Qwen4-35B-A3B-GGUF.",
+    "description": "Quantized 40-layer Qwen4-35B-A3B MoE + 20.5B N-gram PLE + 4-stream HC + Vision + MTP depth-1 package optimized for AMD gfx1152, built on ggml-org/Qwen4-35B-A3B-GGUF.",
     "license": "Apache-2.0",
     "origin": {
       "kind": "hf",
@@ -17,6 +17,11 @@
       "kind": "hf",
       "repository": "loom-fun/Qwen4-35B-A3B-GGUF",
       "revision": "900d704785a9c33062361bf7d773655f99d30fe6"
+    },
+    "model": {
+      "kind": "hf",
+      "repository": "ggml-org/Qwen4-35B-A3B-GGUF",
+      "revision": "06c1bf24df22f0045948928730f4ac8169a81f30"
     },
     "document": {
       "kind": "url",
@@ -80,9 +85,9 @@
                   "origin": "@checkpoint/Qwen4-35B-A3B-Q4_K_M.gguf"
                 },
                 {
-                  "path": "parameter/mtp-Qwen4-35B-A3B-Q4_K_M.gguf",
+                  "path": "parameter/mtp-Qwen4-35B-A3B-Q8_0.gguf",
                   "format": "gguf",
-                  "origin": "@checkpoint/mtp-Qwen4-35B-A3B-Q4_K_M.gguf"
+                  "origin": "@model/mtp-Qwen4-35B-A3B-Q8_0.gguf"
                 }
               ]
             },
@@ -112,11 +117,11 @@
       "variant": "gguf",
       "programs": "source",
       "execution": {
-        "rows": 4,
+        "rows": 2,
         "context_capacity": 1048576,
         "prefill_capacity": 4096,
         "max_tokens": 4096,
-        "draft_depth": 3
+        "draft_depth": 1
       }
     }
   }

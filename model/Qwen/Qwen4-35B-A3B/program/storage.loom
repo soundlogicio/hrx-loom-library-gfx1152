@@ -1,5 +1,5 @@
 // KV geometry: 25 planes (K and V per attention layer) of pool x 1024 bytes (F16 KV heads x head_dim).
-// Recurrent slots: 66159360 bytes each (gated delta-net / short-conv state of every recurrent layer, then the
+// Recurrent slots: 72096000 bytes each (gated delta-net / short-conv state of every recurrent layer, then the
 // 512-byte token ring of the penalty window: gen_llm.py RING_OFFSET).
 // logits:begin
 // A declaration: the one definition (default false) is in llm.loom; a second config.def of the key links ambiguously (LINK/MATERIALIZE).
@@ -39,7 +39,7 @@ func.def public @llm_storage(%maximum: i64, %span_capacity: i64, %context: i64, 
   %padded_token_bytes = scalar.muli %token_slots, %slot_stride : i64
   %progress_offset = scalar.addi %slot_stride, %padded_token_bytes : i64
   %recurrent_offset = scalar.addi %progress_offset, %slot_stride : i64
-  %recurrent_bytes = scalar.constant 66159360 : i64
+  %recurrent_bytes = scalar.constant 72096000 : i64
   %recurrent_padded = scalar.addi %recurrent_bytes, %alignment_bias : i64
   %recurrent_pages = scalar.divui %recurrent_padded, %slot_stride : i64
   %recurrent_region = scalar.muli %recurrent_pages, %slot_stride : i64
